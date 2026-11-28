@@ -1,7 +1,14 @@
 import fs from "node:fs";
 import path from "node:path";
 
-export type Platform = "instagram" | "tiktok" | "youtube" | "x";
+export type Platform =
+  | "instagram"
+  | "tiktok"
+  | "youtube"
+  | "x"
+  | "linkedin"
+  | "threads"
+  | "reddit";
 
 export type Site = {
   brand: string;
@@ -40,7 +47,7 @@ export function getSite(): Site {
 
 /** Build a profile URL for an @handle on the site's primary platform. */
 export function profileUrl(handle: string, platform: Platform): string {
-  const h = handle.replace(/^@/, "");
+  const h = handle.replace(/^@/, "").trim();
   switch (platform) {
     case "tiktok":
       return `https://www.tiktok.com/@${h}`;
@@ -48,6 +55,21 @@ export function profileUrl(handle: string, platform: Platform): string {
       return `https://www.youtube.com/@${h}`;
     case "x":
       return `https://x.com/${h}`;
+    case "linkedin":
+      // Personal profiles live at /in/<handle>; company pages at /company/<handle>.
+      // Default to personal; pass a handle like "company/acme" to target a company page.
+      return h.includes("/")
+        ? `https://www.linkedin.com/${h}`
+        : `https://www.linkedin.com/in/${h}`;
+    case "threads":
+      return `https://www.threads.net/@${h}`;
+    case "reddit": {
+      // Accept a subreddit ("r/foo") or a user; default to a user profile.
+      const r = h.replace(/^u\//, "");
+      return r.startsWith("r/")
+        ? `https://www.reddit.com/${r}`
+        : `https://www.reddit.com/user/${r}`;
+    }
     case "instagram":
     default:
       return `https://www.instagram.com/${h}/`;

@@ -13,15 +13,22 @@ suggestions rather than leaving them with a blank page — especially for lanes.
 
 ## Group 2 — Where & how
 
-5. **Which platforms** do you watch? (Instagram / TikTok / YouTube / X — allow
-   several.) **Which is primary?** The primary sets the base URL for `@handle`
-   links on the site (`instagram.com/`, `tiktok.com/@`, `youtube.com/@`,
-   `x.com/`).
-6. **How will you get the numbers each week?**
-   - a research tool (e.g. vidiq) — note its name for the "source" label,
-   - native platform analytics,
-   - manual collection.
-   This only sets labels; the dashboard reads JSON, never an API.
+5. **Which platforms** do you watch? (Instagram / TikTok / YouTube / X / LinkedIn
+   / Threads / Reddit — allow several.) **Which is primary?** The primary sets the
+   base URL for `@handle` links on the site (instagram.com, tiktok.com/@,
+   youtube.com/@, x.com, linkedin.com/in, threads.net/@, reddit.com/user).
+6. **How will you get the numbers each week?** This is the important one — see the
+   companion `gather-research` skill and `references/data-sources.md` for the full
+   menu. In short:
+   - **Free, official:** YouTube Data API (public stats + comments), Reddit (public
+     JSON) — the easiest no-cost paths.
+   - **A research tool:** vidiq (best for Instagram/TikTok outliers) or another.
+   - **Your own analytics:** IG Insights / TikTok Analytics / YouTube Studio (your
+     account only).
+   - **Manual / agent-browsing:** always works; best for small batches on IG/TikTok/
+     X/Threads/LinkedIn where there's no free API.
+   Record the chosen source's name for the digest's "source" label. The dashboard
+   itself reads JSON and never calls an API.
 7. **How often** will you publish a digest? (weekly default)
 
 ## Group 3 — Lanes

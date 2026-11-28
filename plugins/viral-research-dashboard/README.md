@@ -1,49 +1,70 @@
 # Viral Research Dashboard (plugin)
 
-Build your own **viral / social-media research dashboard** by talking to Claude.
+A **social-media research agent + dashboard** you run by talking to Claude. Two
+skills work together:
 
-Install this plugin, then say **"build me a viral research dashboard"** (or run
-`/build-viral-dashboard`). Claude interviews you about what you want to track —
-your niche, audience, platforms, and the "lanes" you want to watch — then
-scaffolds a ready-to-run **Next.js dashboard** that renders your weekly research
-as clean, shareable pages. Pick a built-in look, or hand Claude your **brand
-book** and it will theme the dashboard to match.
+1. **`build-viral-dashboard`** — interviews you about your niche, audience,
+   platforms, and the "lanes" you want to watch, then scaffolds a ready-to-run
+   **Next.js dashboard** that renders your weekly research as clean, shareable
+   pages. Pick a built-in look, or hand Claude your **brand book** to match it.
+2. **`gather-research`** — actually **pulls the data** each week and writes it into
+   the dashboard, so it stays current without manual data entry.
+
+Say **"build me a viral research dashboard"** to start, or run
+`/build-viral-dashboard`.
+
+## Platforms
+
+Instagram · TikTok · YouTube · X · LinkedIn · Threads · Reddit — for `@handle`
+linking and presentation. The dashboard can display data from any of them; which
+ones you can *auto-gather* depends on the source (see below).
+
+## Getting the data (no paid service required)
+
+`gather-research` is **source-agnostic**, free-first:
+
+- **Free + official:** **YouTube Data API** (public views, likes, comments) and
+  **Reddit** (OAuth) — bundled fetch scripts; each needs a free key/app (YouTube key,
+  Reddit "script" app), no paid tier.
+- **Optional tool:** **vidiq** — the smoothest path for Instagram/TikTok outliers
+  (there's no free official API for those). Used only if you have it.
+- **Your own analytics:** IG Insights / TikTok Analytics / YouTube Studio for your
+  own account.
+- **Manual / agent-browsing:** always works; best for IG/TikTok/X/Threads/LinkedIn
+  in small batches.
+
+So: YouTube and Reddit research is fully free; Instagram/TikTok are easiest with
+vidiq but still doable manually. See `skills/gather-research/references/data-sources.md`.
 
 ## What you get
 
 A self-contained web app (no database, no server code to maintain):
 
 - A **home page** listing every weekly digest, newest first.
-- A **digest page** per week: top reels/videos by reach, the formats that
-  repeat, accounts breaking out, tracks/sounds worth watching, and a short
-  "the read" takeaway.
-- A **data contract** — each week is one JSON file you (or Claude) drop in. The
-  site renders whatever's there.
-- One-command **publish** to the web (Vercel), with an optional password gate so
-  it stays private to your team.
-
-## What it does NOT do
-
-It builds the dashboard and its data format; it does not scrape or pull the
-research data for you. You bring the numbers — from a tool like vidiq, from
-platform analytics, or by hand — and the dashboard presents them. The interview
-sets up the exact JSON shape so filling each week is fast.
+- A **digest page** per week: top items by reach, the formats that repeat, accounts
+  breaking out, tracks/sounds worth watching, and a short "the read" takeaway.
+- A **data contract** — each week is one JSON file (written by `gather-research`, or
+  dropped in by hand). The site renders whatever's there.
+- One-command **publish** to the web (Vercel), with an optional password gate so it
+  stays private to your team.
 
 ## Requirements
 
-- **Claude Code** to run the build skill.
-- **Node.js 18+** to run the dashboard locally (`npm run dev`).
-- A free **Vercel** account only if you want to publish it online.
+- **Claude Code** to run the skills.
+- **Node.js 18+** to run the dashboard and the fetch scripts.
+- A free **YouTube Data API key** only if you want to auto-gather YouTube data.
+- A free **Vercel** account only if you want to publish the dashboard online.
 
 ## Look & feel
 
-Two ways to style it, chosen during the interview:
+Chosen during the interview:
 
-1. **Preset theme** — pick from a few ready-made looks (dark/neon, clean light,
-   editorial, terminal).
-2. **Your brand book** — point Claude at a brand PDF, logo, or a few screenshots
-   and it pulls your colors, fonts, and voice into the dashboard.
+1. **Preset theme** — Midnight (dark/neon), Daylight (clean light), Press
+   (editorial), or Terminal (mono).
+2. **Your brand book** — point Claude at a brand PDF, logo, or a few screenshots and
+   it pulls your colors, fonts, and voice into the dashboard.
 
 ---
 
-Made with the `build-viral-dashboard` skill. MIT licensed — adapt freely.
+Made with the `build-viral-dashboard` + `gather-research` skills. MIT licensed —
+adapt freely.

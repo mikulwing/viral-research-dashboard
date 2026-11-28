@@ -1,13 +1,20 @@
 # Viral Research Dashboard — Claude Code plugin
 
-Build your own **viral / social-media research dashboard** by talking to Claude.
+A **social-media research agent + dashboard** anyone can run — by talking to Claude.
+Two skills:
 
-Install the plugin, say **"build me a viral research dashboard"** (or run
-`/build-viral-dashboard`), and Claude interviews you about your niche, audience,
-platforms, and the "lanes" you want to track — then scaffolds a ready-to-run
-**Next.js dashboard** that renders your weekly research as clean, shareable pages.
-Pick a built-in theme, or hand Claude your **brand book** and it styles the
-dashboard to match.
+1. **`build-viral-dashboard`** — interviews you about your niche, audience,
+   platforms, and the "lanes" you track, then scaffolds a ready-to-run **Next.js
+   dashboard** that renders your weekly research as clean, shareable pages. Pick a
+   built-in theme or hand Claude your **brand book** to match it.
+2. **`gather-research`** — actually **pulls the data** each week (free YouTube +
+   Reddit, optional vidiq, or manual) and writes it into the dashboard.
+
+Install, say **"build me a viral research dashboard,"** and go.
+
+## Platforms
+
+Instagram · TikTok · YouTube · X · LinkedIn · Threads · Reddit.
 
 ## Quickest start — paste the link, say "set this up"
 
@@ -54,18 +61,27 @@ A self-contained web app — no database, no server code to maintain:
 - One-command **publish** to the web (Vercel), with an optional password gate so
   it stays private to your team.
 
-## What it does NOT do
+## Getting the data (no paid service required)
 
-It builds the dashboard and its data format; it does not scrape the research data
-for you. You bring the numbers — from a tool like vidiq, from platform analytics,
-or by hand — and the dashboard presents them. The interview sets up the exact JSON
-shape so filling each week is fast.
+`gather-research` is source-agnostic and **free-first**:
+
+- **Free + official:** **YouTube Data API** (public views, likes, comments) and
+  **Reddit** (OAuth) — bundled fetch scripts; each needs a free key/app, no paid tier.
+- **Optional tool:** **vidiq** — the smoothest path for Instagram/TikTok outliers
+  (no free official API exists for those). Used only if you have it.
+- **Your own analytics:** IG Insights / TikTok Analytics / YouTube Studio.
+- **Manual / agent-browsing:** always works; best for IG/TikTok/X/Threads/LinkedIn.
+
+So **YouTube and Reddit research is fully free**; Instagram/TikTok are easiest with
+vidiq but still doable by hand. Details:
+[`data-sources.md`](plugins/viral-research-dashboard/skills/gather-research/references/data-sources.md).
 
 ## Requirements
 
-- **Claude Code** to run the build skill.
-- **Node.js 18+** to run the dashboard locally (`npm run dev`).
-- A free **Vercel** account only if you want to publish it online.
+- **Claude Code** to run the skills.
+- **Node.js 18+** to run the dashboard and the fetch scripts.
+- A free **YouTube Data API key** / **Reddit app** only for those auto-gather paths.
+- A free **Vercel** account only if you want to publish the dashboard online.
 
 ## Look & feel
 

@@ -85,12 +85,13 @@ three reels per lane is enough to show the layout.
    the JSON you wrote; re-check `data/*.json` against the contract.
 2. Tell the user, in plain language:
    - how to view it locally (`npm run dev` → the local URL it prints),
-   - how to add next week (drop a new dated JSON in the digests folder — or ask
-     Claude to format their raw numbers into one),
+   - how to fill each week — run the companion **`gather-research`** skill, which
+     pulls the data (free YouTube/Reddit, optional vidiq, or manual) and writes the
+     digest JSON straight into this project; or drop a dated JSON in by hand,
    - how to publish and (if chosen) password-gate it — point them at the
      template's own `README.md`, which has the deploy + auth steps.
-3. Offer to wire their actual data source into a repeatable weekly routine if they
-   named a specific tool.
+3. Offer to run `gather-research` now to populate a real first week from their
+   chosen data source.
 
 ## Guardrails
 
