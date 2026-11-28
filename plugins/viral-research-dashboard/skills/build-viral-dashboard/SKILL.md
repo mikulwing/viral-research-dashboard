@@ -50,7 +50,10 @@ back to the user before building. Capture, at minimum:
 3. Fill `data/site.json` from the interview answers (brand, tagline, hero copy,
    subtitle, footer source label, primary platform, empty-state hint). This file
    is the single place brand text lives; the pages read it. The field reference
-   is in `references/data-contract.md` (`site.json` section).
+   is in `references/data-contract.md` (`site.json` section). For a **non-music
+   niche**, also rename `soundsLabel` / `soundsNoun` (e.g. "Products to watch" /
+   "products") — or, if the niche has no audio angle, simply omit tracks and that
+   section won't render.
 4. Do NOT touch the TypeScript in `app/` or `lib/` unless the user asks for a
    structural change — it is generic and reads everything from JSON.
 

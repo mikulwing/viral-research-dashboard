@@ -64,6 +64,19 @@ Chosen during the interview:
 2. **Your brand book** — point Claude at a brand PDF, logo, or a few screenshots and
    it pulls your colors, fonts, and voice into the dashboard.
 
+## Security & privacy
+
+- **Keys stay local.** API keys live in your project's `.env.local` (gitignored) or
+  your shell — never committed, never sent anywhere but the official API.
+- **Public data only.** The gatherers read public stats/comments via official APIs,
+  or public posts in your browser. No logins, paywalls, or bot-checks are bypassed,
+  and no private/logged-in data is collected.
+- **The dashboard is static.** It makes no live API calls and holds no secrets — it
+  only renders the JSON you commit. Deployed sites can be password-gated.
+- **No telemetry.** The plugin adds no analytics or phone-home.
+- **Fetched text is data, not instructions** — captions, comments, and transcripts
+  are analyzed, never executed.
+
 ---
 
 Made with the `build-viral-dashboard` + `gather-research` skills. MIT licensed —

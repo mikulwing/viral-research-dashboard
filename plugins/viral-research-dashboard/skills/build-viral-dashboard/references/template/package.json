@@ -10,7 +10,9 @@
     "validate": "node scripts/publish.mjs --validate-only",
     "deploy": "node scripts/publish.mjs",
     "gather:youtube": "node scripts/fetch-youtube.mjs",
-    "gather:reddit": "node scripts/fetch-reddit.mjs"
+    "gather:reddit": "node scripts/fetch-reddit.mjs",
+    "gather:channel": "node scripts/fetch-channel-youtube.mjs",
+    "test": "node --test"
   },
   "dependencies": {
     "next": "^15.1.0",

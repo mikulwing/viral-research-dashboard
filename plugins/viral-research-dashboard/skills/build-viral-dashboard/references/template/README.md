@@ -43,12 +43,19 @@ Bundled fetch scripts pull candidates you can curate into a digest — no paid s
 ```bash
 npm run gather:youtube -- --handle @somechannel --max 25   # free YouTube Data API
 npm run gather:reddit  -- --subreddit espresso --time week  # free Reddit app
+npm run gather:channel -- --handle @yourchannel             # your own channel → data/channel.json
 ```
 
 Put keys in `.env.local` (copy `.env.local.example`) — the scripts auto-load it.
 For Instagram/TikTok (no free API), use vidiq if you have it, or ask Claude to read
 public posts in its browser. The `gather-research` skill runs this whole flow and
 writes the digest for you.
+
+## Test
+
+```bash
+npm test     # validates the data contract + checks the gather scripts (no deps)
+```
 
 ## Change the look
 

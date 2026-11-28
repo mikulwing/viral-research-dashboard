@@ -31,6 +31,10 @@ export default async function DigestPage({
   const accountsToWatch = digest.breakoutAccounts.filter(
     (a) => a.followers >= 20_000 && a.followers <= 200_000
   );
+  const shownReels = digest.lanes.reduce(
+    (n, l) => n + l.reels.filter((r) => r.views >= MIN_VIEWS).length,
+    0
+  );
 
   return (
     <>
@@ -67,7 +71,7 @@ export default async function DigestPage({
       {/* ---- Tracks & sounds ---- */}
       {digest.tracks.length > 0 ? (
         <section className="section">
-          <h2>Tracks &amp; sounds to watch</h2>
+          <h2>{site.soundsLabel}</h2>
           {digest.soundNote ? (
             <p className="note note-sound">{digest.soundNote}</p>
           ) : null}
@@ -208,6 +212,12 @@ export default async function DigestPage({
       ) : null}
 
       {/* ---- Items by views (per lane) ---- */}
+      {digest.lanes.length > 0 && shownReels === 0 ? (
+        <p className="note">
+          Nothing cleared the 100K-view display floor this week — the formats and
+          accounts above still reflect the full sweep.
+        </p>
+      ) : null}
       {digest.lanes.map((lane) => {
         const reels = lane.reels.filter((r) => r.views >= MIN_VIEWS);
         if (reels.length === 0) return null;

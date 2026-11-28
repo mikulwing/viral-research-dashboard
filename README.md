@@ -1,5 +1,8 @@
 # Viral Research Dashboard — Claude Code plugin
 
+[![CI](https://github.com/mikulwing/viral-research-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/mikulwing/viral-research-dashboard/actions/workflows/ci.yml)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 A **social-media research agent + dashboard** anyone can run — by talking to Claude.
 Two skills:
 
@@ -11,6 +14,8 @@ Two skills:
    Reddit, optional vidiq, or manual) and writes it into the dashboard.
 
 Install, say **"build me a viral research dashboard,"** and go.
+
+![A weekly digest in the dashboard](docs/screenshot.jpg)
 
 ## Platforms
 
@@ -96,7 +101,16 @@ Chosen during the interview:
 
 ```
 .claude-plugin/marketplace.json     # marketplace manifest (what /plugin reads)
-plugins/viral-research-dashboard/    # the plugin itself
+plugins/viral-research-dashboard/    # the plugin (2 skills + dashboard template)
+.github/workflows/ci.yml             # build + test + manifest checks
+AGENTS.md · SECURITY.md · CHANGELOG.md
 ```
+
+## More
+
+- [CHANGELOG](CHANGELOG.md) · [SECURITY & privacy](SECURITY.md) ·
+  [Agent guide / other agents](AGENTS.md)
+- Non-Claude agents: the skills follow the Agent Skills format under
+  `plugins/viral-research-dashboard/skills/` — see [AGENTS.md](AGENTS.md).
 
 MIT licensed — adapt freely.

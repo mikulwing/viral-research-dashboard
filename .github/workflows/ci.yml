@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  manifests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate plugin + marketplace manifests
+        run: |
+          node -e "require('./.claude-plugin/marketplace.json'); console.log('marketplace.json OK')"
+          node -e "require('./plugins/viral-research-dashboard/.claude-plugin/plugin.json'); console.log('plugin.json OK')"
+      - name: Every skill has a SKILL.md
+        run: |
+          for d in plugins/viral-research-dashboard/skills/*/; do
+            test -f "$d/SKILL.md" || { echo "missing SKILL.md in $d"; exit 1; }
+            echo "OK $d"
+          done
+
+  dashboard:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: plugins/viral-research-dashboard/skills/build-viral-dashboard/references/template
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Syntax-check scripts
+        run: |
+          node --check scripts/publish.mjs
+          node --check scripts/fetch-youtube.mjs
+          node --check scripts/fetch-reddit.mjs
+          node --check scripts/fetch-channel-youtube.mjs
+      - name: Install
+        run: npm install --no-audit --no-fund
+      - name: Test
+        run: npm test
+      - name: Build
+        run: npm run build

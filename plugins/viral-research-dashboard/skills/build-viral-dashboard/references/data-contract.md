@@ -16,7 +16,9 @@ build time. The authoritative TypeScript types live in `lib/digests.ts` and
   "heroBlurb": "One-paragraph description of what this dashboard tracks.",
   "sourceLabel": "data via <your source> · generated manually",  // footer line
   "platform": "instagram",         // instagram | tiktok | youtube | x | linkedin | threads | reddit  (link base for @handles)
-  "emptyHint": "Drop a dated JSON in data/digests/ to publish a week."
+  "emptyHint": "Drop a dated JSON in data/digests/ to publish a week.",
+  "soundsLabel": "Tracks & sounds to watch",  // the tracks section heading — rename for non-music niches
+  "soundsNoun": "tracks"           // the noun on home cards ("3 tracks"); e.g. "products", "tools"
 }
 ```
 

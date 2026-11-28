@@ -33,7 +33,9 @@ export default function Home() {
                 </div>
                 <div className="card-meta">
                   <span>{reelCount} items</span>
-                  <span>{d.tracks.length} tracks</span>
+                  <span>
+                    {d.tracks.length} {site.soundsNoun}
+                  </span>
                   <span>{d.formats.length} formats</span>
                   <span>{d.window}</span>
                 </div>

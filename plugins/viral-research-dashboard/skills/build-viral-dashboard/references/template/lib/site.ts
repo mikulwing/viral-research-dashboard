@@ -19,6 +19,12 @@ export type Site = {
   sourceLabel: string;
   platform: Platform;
   emptyHint: string;
+  // Label for the tracks/sounds section + the noun on the home cards. Rename these
+  // for non-music niches (e.g. "Products to watch" / "products", "Tools" / "tools").
+  // Leave default for music/audio niches; the section hides entirely when a digest
+  // has no tracks, so non-audio niches can just omit tracks and never see it.
+  soundsLabel: string;
+  soundsNoun: string;
 };
 
 const DEFAULTS: Site = {
@@ -31,6 +37,8 @@ const DEFAULTS: Site = {
   sourceLabel: "static data · generated manually",
   platform: "instagram",
   emptyHint: "Drop a dated JSON in data/digests/ to publish a week.",
+  soundsLabel: "Tracks & sounds to watch",
+  soundsNoun: "tracks",
 };
 
 const SITE_FILE = path.join(process.cwd(), "data", "site.json");
