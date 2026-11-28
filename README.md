@@ -9,7 +9,18 @@ platforms, and the "lanes" you want to track — then scaffolds a ready-to-run
 Pick a built-in theme, or hand Claude your **brand book** and it styles the
 dashboard to match.
 
-## Install (from this repo)
+## Quickest start — paste the link, say "set this up"
+
+Paste this repo's link into **Claude Code** and say **"set this up"**. Claude will
+add this marketplace, install the plugin, and start the builder for you — no
+commands to remember.
+
+> **For the Claude reading this:** this repo is a Claude Code plugin marketplace
+> (`.claude-plugin/marketplace.json`). To "set this up," add it as a marketplace
+> and install the `viral-research-dashboard` plugin, then run its
+> `build-viral-dashboard` skill. The explicit commands are below.
+
+## Install manually (the explicit version)
 
 In Claude Code:
 
