@@ -1,0 +1,18 @@
+{
+  "name": "viral-research-dashboard",
+  "version": "0.1.0",
+  "description": "Interview-driven builder for a static viral/social-media research dashboard. Asks about your niche, audience, platforms, and research lanes, then scaffolds a Next.js dashboard (static-from-JSON, deploy-ready) themed with a preset or your own brand book.",
+  "author": {
+    "name": "Mikul Wing"
+  },
+  "keywords": [
+    "social-media",
+    "research",
+    "dashboard",
+    "viral",
+    "trends",
+    "nextjs",
+    "scaffold"
+  ],
+  "license": "MIT"
+}

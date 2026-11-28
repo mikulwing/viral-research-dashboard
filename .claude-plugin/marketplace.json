@@ -1,0 +1,22 @@
+{
+  "name": "viral-research-dashboard",
+  "owner": {
+    "name": "Mikul Wing",
+    "url": "https://github.com/mikulwing"
+  },
+  "metadata": {
+    "description": "Build-your-own viral / social-media research dashboard.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "viral-research-dashboard",
+      "source": "./plugins/viral-research-dashboard",
+      "description": "Interview-driven builder for a static viral/social-media research dashboard. Asks about your niche, audience, platforms, and research lanes, then scaffolds a Next.js dashboard (static-from-JSON, deploy-ready) themed with a preset or your own brand book.",
+      "version": "0.1.0",
+      "author": { "name": "Mikul Wing" },
+      "keywords": ["social-media", "research", "dashboard", "viral", "trends", "nextjs"],
+      "license": "MIT"
+    }
+  ]
+}

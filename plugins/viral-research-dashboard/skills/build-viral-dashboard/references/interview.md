@@ -1,0 +1,57 @@
+# Interview script
+
+Ask these grouped, a few at a time. Skip any the user already answered. Draft
+suggestions rather than leaving them with a blank page — especially for lanes.
+
+## Group 1 — What & who
+
+1. **Project / brand name?** (becomes the header wordmark and the folder name)
+2. **One-line tagline** for the header. (e.g. "Trend intel — internal")
+3. **What subject or niche are you researching?** One or two sentences.
+4. **Who is the audience** for that niche? One sentence. (Used to focus lanes and
+   the sample copy; this maps to the research tool's "audience" if they use one.)
+
+## Group 2 — Where & how
+
+5. **Which platforms** do you watch? (Instagram / TikTok / YouTube / X — allow
+   several.) **Which is primary?** The primary sets the base URL for `@handle`
+   links on the site (`instagram.com/`, `tiktok.com/@`, `youtube.com/@`,
+   `x.com/`).
+6. **How will you get the numbers each week?**
+   - a research tool (e.g. vidiq) — note its name for the "source" label,
+   - native platform analytics,
+   - manual collection.
+   This only sets labels; the dashboard reads JSON, never an API.
+7. **How often** will you publish a digest? (weekly default)
+
+## Group 3 — Lanes
+
+8. **What are your lanes** — the recurring angles you want a table for each week?
+   Aim for 3–8. Each lane becomes a titled section of ranked items.
+
+   Offer drafts based on their niche. Patterns that generalize well:
+   - a **core topic** lane ("emotional / melodic house")
+   - a **format** lane ("track-ID / listicle reels", "before-after", "POV skits")
+   - a **live / in-the-wild** lane ("festival crowd moments", "store hauls")
+   - a **discovery** lane ("what song is this", "underrated finds")
+   - a **relatable / meme** lane for the niche's in-jokes
+
+   Example lane sets:
+   - *House music:* Emotional/melodic house · Afterhours sets · Track-ID reels ·
+     Live crowd moments · Relatable DJ memes
+   - *Skincare:* Routine reveals · Ingredient explainers · Before/after · Derm
+     myth-busting · Shelfie/haul
+   - *Mechanical keyboards:* Build timelapses · Sound tests · Desk setups ·
+     Group-buy hype · "Which switch" debates
+
+## Group 4 — Look & privacy
+
+9. **Private or public site?** Private adds a password gate on the deployed URL
+   (team-internal). Public is open. (Local dev is always open.)
+10. **Look:** pick a **preset** (show the names from `theme-presets.md`) **or**
+    say you'll provide a **brand book** (PDF / logo / screenshots) to theme it.
+
+## Confirm
+
+Play back a one-paragraph summary: brand, subject, platforms, the lane list,
+cadence, source label, privacy, and chosen look. Get a yes before scaffolding.
