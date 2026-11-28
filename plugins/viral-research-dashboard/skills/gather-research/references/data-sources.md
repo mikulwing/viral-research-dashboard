@@ -32,7 +32,8 @@ Public video stats and comments, official, generous free quota (10,000 units/day
 3. Create an **API key** (Credentials → Create credentials → API key).
 4. Export it: `export YOUTUBE_API_KEY=AIza...`
 
-**Use:**
+**Use** (run from the dashboard folder; keys can also live in `.env.local`, which the
+script auto-loads. `npm run gather:youtube -- <flags>` is the same as the node call):
 ```bash
 # recent videos + stats for a channel, ranked by outlier ratio
 node scripts/fetch-youtube.mjs --handle @somechannel --max 25
@@ -99,10 +100,14 @@ it if the user doesn't have it.
 ## Agent-browsing (free, any platform, use sparingly)
 
 For Instagram/TikTok/X/Threads/LinkedIn without a tool: open the **public** post or
-profile in the browser and read the visible counts, caption, and hook. Honest
-limits — slow, one at a time, subject to bot-checks, and counts update behind real
-time. Never bypass a login or bot-check, never collect private data, and keep the
-volume low. Good for verifying a few standouts; not for bulk sweeps.
+profile in the agent's browser and read the visible counts, caption, and hook. This
+is the free IG/TikTok path when the user doesn't want vidiq. Honest limits — slow,
+one at a time, subject to bot-checks, and counts update behind real time. Never
+bypass a login or bot-check, never collect private data, and keep the volume low.
+Good for a small weekly batch or verifying a few standouts; not for bulk sweeps.
+
+**Full procedure, per-platform signals, digest mapping, and guardrails:
+`browser-gathering.md`.**
 
 ## Manual entry (free, always works)
 

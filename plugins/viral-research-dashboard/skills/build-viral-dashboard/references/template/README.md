@@ -36,6 +36,20 @@ Reel tables only show items with **100K+ views**; "accounts to watch" shows only
 **20K–200K-follower** handles. Keep smaller numbers in the file — they still feed
 the formats/accounts analysis.
 
+## Gather data (optional, free)
+
+Bundled fetch scripts pull candidates you can curate into a digest — no paid service:
+
+```bash
+npm run gather:youtube -- --handle @somechannel --max 25   # free YouTube Data API
+npm run gather:reddit  -- --subreddit espresso --time week  # free Reddit app
+```
+
+Put keys in `.env.local` (copy `.env.local.example`) — the scripts auto-load it.
+For Instagram/TikTok (no free API), use vidiq if you have it, or ask Claude to read
+public posts in its browser. The `gather-research` skill runs this whole flow and
+writes the digest for you.
+
 ## Change the look
 
 Replace the `:root { ... }` block at the top of `app/globals.css` with a different

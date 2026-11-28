@@ -3,6 +3,12 @@
 Ask these grouped, a few at a time. Skip any the user already answered. Draft
 suggestions rather than leaving them with a blank page — especially for lanes.
 
+**Express option:** offer up front — "answer a few questions, or I pick sensible
+defaults and you tweak after?" If they want express, ask only **brand name**,
+**niche**, and **primary platform**, then draft everything else (tagline, audience,
+lanes, a fitting preset) from the niche, scaffold, and let them adjust. Full
+interview below for everyone else.
+
 ## Group 1 — What & who
 
 1. **Project / brand name?** (becomes the header wordmark and the folder name)

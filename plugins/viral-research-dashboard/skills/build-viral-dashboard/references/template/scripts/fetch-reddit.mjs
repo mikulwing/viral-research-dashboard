@@ -17,6 +17,8 @@
 //   { title, subreddit, author, ups, numComments, url, permalink, createdUtc,
 //     selftext, topComments? }
 
+import fs from "node:fs";
+loadEnvLocal();
 const args = parseArgs(process.argv.slice(2));
 const TIME = ["hour", "day", "week", "month", "year", "all"].includes(args.time)
   ? args.time
@@ -43,6 +45,20 @@ function clampInt(v, dflt, lo, hi) {
   const n = parseInt(v, 10);
   if (Number.isNaN(n)) return dflt;
   return Math.min(hi, Math.max(lo, n));
+}
+// Load .env.local from the current dir (no dependency) so keys can live in one file.
+function loadEnvLocal() {
+  try {
+    const txt = fs.readFileSync(".env.local", "utf-8");
+    for (const line of txt.split("\n")) {
+      const m = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/);
+      if (m && !process.env[m[1]]) {
+        process.env[m[1]] = m[2].replace(/^["']|["']$/g, "");
+      }
+    }
+  } catch {
+    /* no .env.local — fine */
+  }
 }
 
 async function getToken() {
