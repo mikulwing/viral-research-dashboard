@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.6.0
+
+- **Breakdown panel overhaul** — the slide-out post panel now shows the reel
+  **playing inline** (official Instagram / TikTok embed) in a **two-column**
+  layout: reel on the left, data on the right, so you read the breakdown without
+  scrolling past the video.
+- **Three-row stat block** — name + followers + posted date, then
+  views · likes · comments, then the outlier · breakout ratios, each with a
+  **click-to-explain ⓘ popover** that shows the exact math
+  (e.g. `543.9K ÷ 1.9K ≈ 279×`).
+- **Posted date under Views** in the reel tables.
+- **New theme preset: Twinkle** (navy + warm sand + slate) — a calmer, app-like
+  dark theme alongside Midnight / Daylight / Press / Terminal.
+- **Own-channel setup prompt** — the interview asks whether to feature your own
+  account in the "OUR CHANNEL" snapshot and seeds `data/channel.json`.
+- **Validator hardening** — warns on reels with 0/missing followers (which render
+  "0 followers" and blank the breakout), and validates the new `outlierMedian`
+  field. `outlierMedian` (the account's median used for the outlier) is now part
+  of the data contract so the popover can show its math.
+
 ## 0.5.0
 
 - **Hosting choice at setup** — the interview now asks how you want to host the

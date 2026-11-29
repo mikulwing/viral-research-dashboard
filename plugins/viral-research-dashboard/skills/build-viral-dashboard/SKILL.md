@@ -80,6 +80,13 @@ run. Shape it to the user's lanes and subject using `references/data-contract.md
 (the `Digest` section). Mark it clearly as sample data in its `note` field. Two or
 three reels per lane is enough to show the layout.
 
+**If the user opted into the own-channel feature (interview Q8):** also write
+`data/channel.json` for the "OUR CHANNEL" snapshot (the `Channel` section of the
+data contract). Seed it from their handle — pull live numbers via the source they
+chose (e.g. `vidiq_ig_profile` for an IG handle, YouTube Data API for a YT
+channel) if available, otherwise stub it and mark it sample. If they declined,
+create no `channel.json` and the panel won't render.
+
 ### Phase 5 — Verify and hand off
 
 1. From the project folder run `npm install` then `npm run build` (or

@@ -7,6 +7,7 @@ import {
   isUnnamedAudio,
 } from "@/lib/digests";
 import { getSite, profileUrl } from "@/lib/site";
+import ReelTables from "@/components/ReelTables";
 
 export function generateStaticParams() {
   return getDigests().map((d) => ({ date: d.date }));
@@ -218,69 +219,16 @@ export default async function DigestPage({
           accounts above still reflect the full sweep.
         </p>
       ) : null}
-      {digest.lanes.map((lane) => {
-        const reels = lane.reels.filter((r) => r.views >= MIN_VIEWS);
-        if (reels.length === 0) return null;
-        return (
-          <section className="section" key={lane.label}>
-            <h2>{lane.label}</h2>
-            <div className="table-scroll">
-              <table>
-                <thead>
-                  <tr>
-                    <th className="num">#</th>
-                    <th className="num">Views</th>
-                    <th className="num">Breakout</th>
-                    <th>Creator</th>
-                    <th>Format</th>
-                    <th>Hook</th>
-                    <th></th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {reels.map((r) => (
-                    <tr key={r.rank}>
-                      <td className="num rank">{r.rank}</td>
-                      <td className="num views">
-                        {r.metric ?? formatCount(r.views)}
-                      </td>
-                      <td className="num mult">
-                        {r.breakout ? formatRatio(r.breakout) : "—"}
-                      </td>
-                      <td className="creator">
-                        @{r.creator}
-                        {r.offBrand ? (
-                          <span className="flag">off-brand</span>
-                        ) : null}
-                        <span className="followers">
-                          {formatCount(r.followers)} followers
-                        </span>
-                      </td>
-                      <td className="format-cell">{r.format ?? "—"}</td>
-                      <td className="hook">
-                        {r.hook}
-                        {r.track ? (
-                          <span className="hook-track">♪ {r.track}</span>
-                        ) : null}
-                      </td>
-                      <td>
-                        <a
-                          className="watch"
-                          href={r.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          watch ↗
-                        </a>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-          </section>
-        );
-      })}
+      {/* Tables + slide-out breakdown panel (the one client island). Lanes are
+          filtered to the 100K display floor here on the server; empty lanes drop. */}
+      <ReelTables
+        lanes={digest.lanes
+          .map((lane) => ({
+            label: lane.label,
+            reels: lane.reels.filter((r) => r.views >= MIN_VIEWS),
+          }))
+          .filter((lane) => lane.reels.length > 0)}
+      />
 
       {/* ---- The read ---- */}
       {digest.trendRead && digest.trendRead.length > 0 ? (

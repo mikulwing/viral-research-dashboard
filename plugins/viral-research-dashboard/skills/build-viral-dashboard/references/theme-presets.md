@@ -9,7 +9,7 @@ The token names are fixed (the components depend on them): `--bg`, `--bg-elev`,
 `--bg-elev-2`, `--border`, `--text`, `--text-dim`, `--text-faint`, `--accent`,
 `--accent-2`, `--accent-glow`, `--good`, `--radius`, `--maxw`.
 
-Show the user these four by name when offering a preset.
+Show the user these presets by name when offering one.
 
 ---
 
@@ -108,6 +108,30 @@ Near-black with a green monospace accent. Good for dev tools, crypto, data.
 
 > For the mono feel, set the body `font-family` to
 > `ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;`.
+
+## 5. Twinkle (navy + warm sand)
+
+Soft deep-navy UI with a warm sand accent and muted slate secondary — calmer and
+more "app-like" than Midnight's neon. Good for music, media, premium/editorial
+brands that want dark without the glare.
+
+```css
+:root {
+  --bg: #1a2130;
+  --bg-elev: #212a3b;
+  --bg-elev-2: #2a3446;
+  --border: #3a4559;
+  --text: #eceff5;
+  --text-dim: #aab4c5;
+  --text-faint: #8691a5;
+  --accent: #e3b587;
+  --accent-2: #8a98b0;
+  --accent-glow: rgba(227, 181, 135, 0.15);
+  --good: #87bbb0;
+  --radius: 14px;
+  --maxw: 1040px;
+}
+```
 
 ---
 

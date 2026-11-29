@@ -49,12 +49,26 @@ The filename date must equal the `date` field. One file = one weekly digest.
           "creator": "handle",      // no leading @
           "followers": 3500,
           "breakout": 113.9,        // views ÷ followers; 0 renders "—"
+          "outlier": 11.4,          // views ÷ the account's OWN median recent views — "unusually good FOR THEM". gather fills this every sweep; "—" when baseline unknown
+          "outlierMedian": 34900,   // optional: the median used for `outlier`, so the panel's info popover can show the exact math (views ÷ median ≈ outlier)
           "hook": "the opening line / premise",
           "format": "track-ID list reel",   // optional
           "track": "Artist — Title (Remix)", // optional
           "url": "https://www.instagram.com/reel/XXXX/",
           "offBrand": false,         // optional flag
-          "metric": "26.4K likes"    // optional: overrides the reach cell when views are hidden
+          "metric": "26.4K likes",   // optional: overrides the reach cell when views are hidden
+
+          // ---- Per-post breakdown (opens the slide-out panel) ----
+          // A row with ANY of these (breakdown/why/transcript/frames/likes/comments)
+          // becomes clickable → a side panel with the full breakdown. All optional;
+          // gather's enrichment pass fills them for the top picks.
+          "breakdown": "1–3 sentences: what the post actually IS — the walkthrough / mechanic", // optional
+          "why": "one line: why it worked (hook mechanic, format, timing)", // optional
+          "transcript": "spoken transcript (free local Whisper) for fast rewriting", // optional — collapsed in the panel, with a Copy button
+          "frames": ["/frames/2026-01-15/handle-1.png", "/frames/2026-01-15/handle-2.png"], // optional — screenshots served from public/ (or absolute URLs)
+          "likes": 48900,            // optional extra stats shown in the panel's stat row
+          "comments": 1230,          // optional
+          "posted": "Jan 11, 2026"   // optional human date for the panel
         }
       ]
     }
@@ -93,6 +107,20 @@ The filename date must equal the `date` field. One file = one weekly digest.
 - **Reel tables show only items with ≥ 100,000 views.** Keep lower numbers in the
   file for formats/accounts analysis; they just won't appear in the lane tables.
 - **"Accounts to watch" shows only 20K–200K-follower handles.**
+- **`outlier`** (views ÷ the account's own median) and **`breakout`** (views ÷
+  followers) are two different signals and render in separate columns. Outlier =
+  "unusually good for this account"; breakout = "punching above audience size". A
+  missing value in either renders "—".
+- **Per-post breakdown panel.** A reel with any of `breakdown` / `why` /
+  `transcript` / `frames` / `likes` / `comments` becomes a **clickable row** (shows
+  "Breakdown →") that opens a **slide-out side panel**: stat row, hook, format,
+  breakdown, a screenshots grid (`frames`), a collapsible transcript with a Copy
+  button, and why-it-worked. Rows with none of these stay a plain row that links
+  straight to the post ("watch ↗"). The panel is the template's one client-JS island
+  (Esc / click-away / close button); everything else is server-rendered.
+- **`frames`** are screenshot paths served from the project's `public/` dir
+  (e.g. `/frames/<date>/<handle>-1.png`) or absolute URLs. gather's enrichment pass
+  writes a few per top pick; drop files under `public/frames/` so they deploy.
 - `breakout` of `0` (or missing) renders as "—".
 - Tracks split automatically into "named" vs "reused/original audio" based on
   `needsId` / `kind` (`original-audio`, `reused-audio`).

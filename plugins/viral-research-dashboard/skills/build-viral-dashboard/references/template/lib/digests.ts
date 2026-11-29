@@ -7,6 +7,13 @@ export type Reel = {
   creator: string;
   followers: number;
   breakout: number; // views / followers — "punching above their size". 0 = not meaningful (renders "—").
+  // Outlier score: views ÷ that account's OWN typical (median) recent views —
+  // "unusually good FOR THEM", independent of audience size. Renders "—" when the
+  // account's baseline isn't known. The gather skill computes this on every sweep.
+  outlier?: number;
+  // The baseline used for `outlier` (the account's median recent views) — lets the
+  // breakdown panel show the actual math in the "how is this calculated?" popover.
+  outlierMedian?: number;
   hook: string;
   format?: string; // template label
   track?: string; // identifiable track/sound, if any
@@ -15,6 +22,18 @@ export type Reel = {
   // Display override for the reach cell when raw plays aren't available
   // (e.g. an account that hides view counts → "26.4K likes").
   metric?: string;
+
+  // ---- Per-post breakdown (opens in the slide-out detail panel) ----
+  // Any post with at least one of breakdown/why/transcript/frames (or extra stats)
+  // becomes clickable → a side panel with the full breakdown. All optional; the
+  // gather skill's enrichment pass fills them for the top picks.
+  breakdown?: string; // 1–3 sentences: what the post actually IS (the walkthrough / mechanic)
+  why?: string; // one line: WHY it worked (hook mechanic, format, timing)
+  transcript?: string; // spoken transcript (free local Whisper) — collapsed by default, copy button
+  frames?: string[]; // screenshot paths served from /public (e.g. "/frames/2026-08-11/handle-1.png") or absolute URLs
+  likes?: number; // optional extra stats for the panel's stat row (table doesn't need them)
+  comments?: number;
+  posted?: string; // human date for the panel, e.g. "Aug 11, 2026"
 };
 
 export type Lane = { label: string; reels: Reel[] };
@@ -124,14 +143,6 @@ export function getDigest(date: string): Digest | undefined {
   return getDigests().find((d) => d.date === date);
 }
 
-/** 398800 -> "398.8K", 1500 -> "1.5K", 980 -> "980" */
-export function formatCount(n: number): string {
-  if (n >= 1_000_000) return `${(n / 1_000_000).toFixed(1)}M`;
-  if (n >= 1_000) return `${(n / 1_000).toFixed(1)}K`;
-  return `${n}`;
-}
-
-/** 21.34 -> "21×", 1.8 -> "1.8×" */
-export function formatRatio(n: number): string {
-  return n >= 10 ? `${Math.round(n)}×` : `${n.toFixed(1)}×`;
-}
+// Display formatters live in lib/format.ts (no fs import) so client components can
+// use them too. Re-exported here for server code that imports them from this module.
+export { formatCount, formatRatio } from "./format";

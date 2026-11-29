@@ -15,8 +15,16 @@
           "creator": "example_one",
           "followers": 4200,
           "breakout": 193.3,
+          "outlier": 11.4,
+          "likes": 48900,
+          "comments": 1230,
+          "posted": "Jan 11, 2026",
           "hook": "the premise that made this one pop",
           "format": "text-over-footage meme",
+          "breakdown": "A talking-head walkthrough that opens on a bold claim, then cuts to screen-recorded proof before landing the payoff. Click any row to open this panel — it's the full per-post breakdown (hook, format, breakdown, screenshots, transcript, why) the gather skill fills for the top picks.",
+          "frames": ["/frames/sample-1.svg", "/frames/sample-2.svg"],
+          "why": "Open loop in the first 1.5s + a visual pattern-break; the payoff is withheld until the last beat, which drives rewatches.",
+          "transcript": "So nobody talks about this, but here's what actually happened the first time I tried it... [sample transcript — the gather skill fills this from a free local Whisper pass so you can copy-paste to rewrite the reel]",
           "url": "https://www.instagram.com/reel/XXXXXXXXXXX/"
         },
         {

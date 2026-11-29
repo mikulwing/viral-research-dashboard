@@ -41,6 +41,22 @@ for (const f of files) {
     for (const r of lane.reels || []) {
       if (typeof r.views !== "number") fail(`${f}: ${lane.label} item has non-numeric views`);
       if (!r.url) fail(`${f}: ${lane.label} / @${r.creator} missing url`);
+      // Hardening: a reel with 0/missing followers renders "0 followers" and blanks
+      // breakout. Usually a gap in the sweep (the source returned no count) — warn so
+      // it's caught before publish; fetch the real count and fill it in.
+      if (!r.followers)
+        console.warn(`! ${f}: ${lane.label} / @${r.creator} has 0/missing followers — shows "0 followers" + blanks breakout. Fetch the real count before publishing.`);
+      // Enrichment / breakdown-panel fields are optional, but must be the right shape when present.
+      if ("outlier" in r && typeof r.outlier !== "number") fail(`${f}: ${lane.label} / @${r.creator} outlier must be a number`);
+      if ("outlierMedian" in r && typeof r.outlierMedian !== "number") fail(`${f}: ${lane.label} / @${r.creator} outlierMedian must be a number`);
+      if ("why" in r && typeof r.why !== "string") fail(`${f}: ${lane.label} / @${r.creator} why must be a string`);
+      if ("transcript" in r && typeof r.transcript !== "string") fail(`${f}: ${lane.label} / @${r.creator} transcript must be a string`);
+      if ("breakdown" in r && typeof r.breakdown !== "string") fail(`${f}: ${lane.label} / @${r.creator} breakdown must be a string`);
+      if ("posted" in r && typeof r.posted !== "string") fail(`${f}: ${lane.label} / @${r.creator} posted must be a string`);
+      if ("likes" in r && typeof r.likes !== "number") fail(`${f}: ${lane.label} / @${r.creator} likes must be a number`);
+      if ("comments" in r && typeof r.comments !== "number") fail(`${f}: ${lane.label} / @${r.creator} comments must be a number`);
+      if ("frames" in r && (!Array.isArray(r.frames) || r.frames.some((s) => typeof s !== "string")))
+        fail(`${f}: ${lane.label} / @${r.creator} frames must be an array of strings (paths or URLs)`);
     }
     // Soft check: warn if a whole lane is below the display floor.
     const shown = (lane.reels || []).filter((r) => r.views >= FLOOR);
