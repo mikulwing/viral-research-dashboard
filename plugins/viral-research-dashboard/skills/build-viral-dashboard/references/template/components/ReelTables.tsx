@@ -237,6 +237,14 @@ function ReelDrawer({
                   scrolling="no"
                 />
               </div>
+              <a
+                className="drawer-watch"
+                href={reel.url}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Watch Full Reel ↗
+              </a>
             </div>
           ) : null}
 
@@ -341,6 +349,13 @@ function ReelDrawer({
             </section>
           ) : null}
 
+          {reel.why ? (
+            <section className="drawer-why">
+              <h4>Why it worked</h4>
+              <p>{reel.why}</p>
+            </section>
+          ) : null}
+
           {reel.frames && reel.frames.length > 0 ? (
             <section className="drawer-field">
               <h4>Screenshots</h4>
@@ -381,21 +396,16 @@ function ReelDrawer({
             </section>
           ) : null}
 
-          {reel.why ? (
-            <section className="drawer-why">
-              <h4>Why it worked</h4>
-              <p>{reel.why}</p>
-            </section>
+          {!embedSrc(reel.url) ? (
+            <a
+              className="drawer-watch"
+              href={reel.url}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Watch Full Reel ↗
+            </a>
           ) : null}
-
-          <a
-            className="drawer-watch"
-            href={reel.url}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Watch the original ↗
-          </a>
           </div>
         </div>
       </aside>

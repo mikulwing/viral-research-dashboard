@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "A social-media research agent + dashboard anyone can run.",
-    "version": "0.6.0"
+    "version": "0.6.1"
   },
   "plugins": [
     {
       "name": "viral-research-dashboard",
       "source": "./plugins/viral-research-dashboard",
       "description": "A social-media research agent + dashboard. One skill interviews you and scaffolds a static Next.js dashboard (themed by preset or your brand book) — you choose how to host it: on your own computer, on Vercel, or any Node host; a second gathers the data to fill it — free via YouTube Data API and Reddit, optionally vidiq, or manual. Supports Instagram, TikTok, YouTube, X, LinkedIn, Threads, and Reddit.",
-      "version": "0.6.0",
+      "version": "0.6.1",
       "author": {
         "name": "Mikul Wing"
       },

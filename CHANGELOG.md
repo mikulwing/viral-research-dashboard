@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.1
+
+- **Breakdown panel polish** — "Why it worked" now sits directly under the
+  breakdown (above the screenshots) instead of at the bottom, and the
+  **Watch Full Reel** link moved under the inline reel embed so it sits with the
+  video it opens.
+
 ## 0.6.0
 
 - **Breakdown panel overhaul** — the slide-out post panel now shows the reel
