@@ -91,8 +91,18 @@ three reels per lane is enough to show the layout.
    - how to fill each week — run the companion **`gather-research`** skill, which
      pulls the data (free YouTube/Reddit, optional vidiq, or manual) and writes the
      digest JSON straight into this project; or drop a dated JSON in by hand,
-   - how to publish and (if chosen) password-gate it — point them at the
-     template's own `README.md`, which has the deploy + auth steps.
+   - **how to host it — match their Group 4 answer, don't default to Vercel:**
+     - **Own computer:** `npm run serve` (builds, then serves at
+       `http://localhost:3000`). It keeps running while that terminal is open;
+       re-run after adding a week. Nothing leaves their machine.
+     - **Vercel:** the one-time `vercel login` / `vercel link`, then `npm run deploy`
+       each week — point them at the template `README.md` → "Deploy to Vercel".
+     - **Another Node host:** `npm run build`, then run `npm start` (or their host's
+       equivalent / a Docker image) wherever they deploy — template `README.md` →
+       "Host it anywhere else".
+   - how to password-gate it (any host above): set `DASHBOARD_USER` +
+     `DASHBOARD_PASS` — template `README.md` → "Access control". Flag the
+     static-host caveat if that's their plan.
 3. Offer to run `gather-research` now to populate a real first week from their
    chosen data source.
 

@@ -2,7 +2,10 @@
 // Validate every digest JSON, then (unless --validate-only) deploy to Vercel prod.
 // Usage:
 //   npm run validate   -> checks only
+//   npm run serve      -> checks, builds, and serves locally (no Vercel/account)
 //   npm run deploy     -> checks, then `vercel --prod --yes`
+// Hosting is your choice — Vercel is just the one-command path. To self-host,
+// use `npm run serve` (own machine) or `npm run build && npm start` (any Node host).
 import fs from "node:fs";
 import path from "node:path";
 import { execSync } from "node:child_process";
@@ -54,6 +57,6 @@ console.log("-> deploying to Vercel production...");
 try {
   execSync("vercel --prod --yes", { cwd: ROOT, stdio: "inherit" });
 } catch (e) {
-  fail(`vercel deploy failed (run \`vercel login\` and \`vercel link\` once first) — ${e.message}`);
+  fail(`vercel deploy failed (run \`vercel login\` and \`vercel link\` once first, or self-host with \`npm run serve\`) — ${e.message}`);
 }
 console.log("ok — published");

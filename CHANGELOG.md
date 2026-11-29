@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.5.0
+
+- **Hosting choice at setup** — the interview now asks how you want to host the
+  dashboard instead of assuming Vercel: run it on your **own computer**
+  (`npm run serve` — builds + serves at localhost, no account), deploy to
+  **Vercel** (`npm run deploy`), or use **any Node host** (VPS, Docker, Render,
+  Railway, Fly, Netlify). The build skill hands you the steps for your choice.
+- **`npm run serve`** — one command to validate, build, and self-host locally.
+- **Host-agnostic auth** — the password gate works on every path above; template
+  README, `.env.local.example`, and the privacy question reworded accordingly,
+  with a note that pure static-file hosts can't run the gate.
+
+
 ## 0.4.0
 
 - **Tests** — dependency-free `node --test` suite (data-contract validation + gather-

@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "next lint",
     "validate": "node scripts/publish.mjs --validate-only",
+    "serve": "node scripts/publish.mjs --validate-only && next build && next start",
     "deploy": "node scripts/publish.mjs",
     "gather:youtube": "node scripts/fetch-youtube.mjs",
     "gather:reddit": "node scripts/fetch-reddit.mjs",

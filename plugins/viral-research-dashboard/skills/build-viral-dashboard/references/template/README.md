@@ -63,7 +63,21 @@ Replace the `:root { ... }` block at the top of `app/globals.css` with a differe
 theme preset (or ask Claude to re-theme it from your brand book). Everything is
 token-driven, so swapping those variables restyles the whole site.
 
-## Publish (Vercel)
+## Host it — your choice
+
+This is a plain Next.js app with **no Vercel lock-in**. Pick whichever fits.
+
+### A. On your own computer (no account, nothing leaves your machine)
+
+```bash
+npm run serve        # validates digests, builds, serves at http://localhost:3000
+```
+
+Keep that terminal open; the site stays up. Re-run after you add a week. To reach
+it from other devices on your network, start it with `npm run serve -- -H 0.0.0.0`
+and visit `http://<your-computer-ip>:3000`.
+
+### B. Deploy to Vercel (free public URL, ~2 min)
 
 ```bash
 npm i -g vercel        # once
@@ -77,11 +91,30 @@ vercel env add DASHBOARD_PASS production
 npm run deploy         # validates all digests, then deploys to production
 ```
 
-`npm run deploy` runs `vercel --prod --yes` for you after validating. Re-run it
-any time you add a week.
+`npm run deploy` runs `vercel --prod --yes` for you after validating. Re-run it any
+time you add a week.
 
-## Access control
+### C. Host it anywhere else (VPS, Docker, Render, Railway, Fly, Netlify…)
+
+```bash
+npm run build
+npm start              # production server on http://localhost:3000 — put it behind
+                       # your host's process manager / reverse proxy / container
+```
+
+Any **Node-capable** host works unchanged. Set `PORT` to change the port.
+
+> **Static-only hosts (GitHub Pages, plain S3/nginx):** the app renders, but the
+> password gate below **won't run** — it needs a Node runtime. Use A, B, or C if
+> you want the login gate.
+
+## Access control (works on A, B, and C)
 
 `middleware.ts` password-gates the whole site when `DASHBOARD_USER` and
-`DASHBOARD_PASS` are set (as env vars in your host). If unset, the site is open —
-fine for local dev, set them for a private deployed URL.
+`DASHBOARD_PASS` are set. Set them wherever the app runs:
+
+- **Own computer:** copy `.env.local.example` → `.env.local` and fill both in.
+- **Vercel / other host:** set them as environment variables in that host's settings.
+
+If unset, the site is open — fine for a local, solo setup; set them for anything
+shared.

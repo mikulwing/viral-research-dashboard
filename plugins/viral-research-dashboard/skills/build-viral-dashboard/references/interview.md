@@ -57,14 +57,31 @@ interview below for everyone else.
    - *Mechanical keyboards:* Build timelapses · Sound tests · Desk setups ·
      Group-buy hype · "Which switch" debates
 
-## Group 4 — Look & privacy
+## Group 4 — Hosting, look & privacy
 
-9. **Private or public site?** Private adds a password gate on the deployed URL
-   (team-internal). Public is open. (Local dev is always open.)
-10. **Look:** pick a **preset** (show the names from `theme-presets.md`) **or**
+9. **How do you want to host it?** The dashboard is a plain Next.js app with no
+   Vercel lock-in, so this is a free choice — record it; it decides which publish
+   steps you hand them at the end (Phase 5).
+   - **On your own computer** — `npm run serve` builds it and serves it at
+     `http://localhost:3000`. No account, nothing leaves their machine. Best for
+     solo / fully-private use.
+   - **Vercel** — free, gives a public URL in ~2 min (`npm run deploy`). Best for
+     sharing a link with a team.
+   - **Another host** — any Node-capable host (a VPS, Docker, Render, Railway, Fly,
+     Netlify). Same `npm run build`; they point the output wherever they like.
+   Default to asking, not assuming — plenty of people want this to stay on their
+   own machine.
+10. **Private or public?** A username + password gate (via `middleware.ts`) can lock
+    the whole site. It works the same whether they self-host, use Vercel, or another
+    Node host — set `DASHBOARD_USER` + `DASHBOARD_PASS` and it's on; leave them unset
+    and the site is open (fine for a local-only solo setup). **Caveat:** a *pure
+    static-file* host (GitHub Pages, plain S3/nginx) can't run the gate — if they
+    pick one, tell them the password won't apply there.
+11. **Look:** pick a **preset** (show the names from `theme-presets.md`) **or**
     say you'll provide a **brand book** (PDF / logo / screenshots) to theme it.
 
 ## Confirm
 
 Play back a one-paragraph summary: brand, subject, platforms, the lane list,
-cadence, source label, privacy, and chosen look. Get a yes before scaffolding.
+cadence, source label, **how they're hosting it**, privacy, and chosen look. Get a
+yes before scaffolding.

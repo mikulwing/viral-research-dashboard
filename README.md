@@ -63,8 +63,9 @@ A self-contained web app — no database, no server code to maintain:
 - A **digest page** per week: top items by reach, the formats that repeat,
   accounts breaking out, tracks/sounds worth watching, and a short "the read".
 - A **data contract** — each week is one JSON file you (or Claude) drop in.
-- One-command **publish** to the web (Vercel), with an optional password gate so
-  it stays private to your team.
+- **Host it your way** — run it on your own computer (`npm run serve`, no account),
+  deploy to Vercel in one command, or use any Node host; an optional password gate
+  keeps it private wherever it runs.
 
 ## Getting the data (no paid service required)
 
@@ -86,7 +87,8 @@ vidiq but still doable by hand. Details:
 - **Claude Code** to run the skills.
 - **Node.js 18+** to run the dashboard and the fetch scripts.
 - A free **YouTube Data API key** / **Reddit app** only for those auto-gather paths.
-- A free **Vercel** account only if you want to publish the dashboard online.
+- A free **Vercel** account **only if** you choose to publish online — self-hosting
+  on your own machine (`npm run serve`) needs no account.
 
 ## Look & feel
 
